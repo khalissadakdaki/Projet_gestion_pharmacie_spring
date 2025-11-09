@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Produit</title>
+</head>
+<body>
+
+<h1>📝 Formulaire Produit</h1>
+
+<form th:action="@{/produits/save}" th:object="${produit}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Nom :
+    <input type="text" th:field="*{nom}" required/><br><br>
+
+    Code Barre :
+    <input type="text" th:field="*{codeBarre}" required/><br><br>
+
+    Date Expiration :
+    <input type="date" th:field="*{dateExpiration}" required/><br><br>
+
+    Prix (DH) :
+    <input type="number" step="0.01" th:field="*{prix}" required/><br><br>
+
+    Description :<br>
+    <textarea th:field="*{description}" rows="3" cols="50"></textarea><br><br>
+
+    <!-- CATEGORIE -->
+    Catégorie :
+    <select th:field="*{categorie.id}">
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.nom}"></option>
+    </select><br><br>
+
+    <!-- FOURNISSEUR -->
+    Fournisseur :
+    <select th:field="*{fournisseur.id}">
+        <option th:each="f : ${fournisseurs}" th:value="${f.id}" th:text="${f.nom}"></option>
+    </select><br><br>
+
+    <h3>🧾 Détails du Produit</h3>
+
+    <!-- IMPORTANT pour conserver le detail_id -->
+    <input type="hidden" th:field="*{detailProduit.id}"/>
+
+    Fabricant :
+    <input type="text" th:field="*{detailProduit.fabricant}"/><br><br>
+
+    Pays d'origine :
+    <input type="text" th:field="*{detailProduit.paysOrigine}"/><br><br>
+
+    Composition :
+    <input type="text" th:field="*{detailProduit.composition}"/><br><br>
+
+    Dosage :
+    <input type="text" th:field="*{detailProduit.dosage}"/><br><br>
+
+    Indications :
+    <input type="text" th:field="*{detailProduit.indications}"/><br><br>
+
+    <h3>🏷 Étiquettes (Tags)</h3>
+
+    <select multiple th:field="*{tags}">
+        <option th:each="t : ${tags}" th:value="${t.id}" th:text="${t.libelle}"></option>
+    </select>
+    <br><small>(Maintenir Ctrl pour choisir plusieurs)</small>
+
+    <br><br>
+    <button type="submit">💾 Enregistrer</button>
+
+</form>
+
+</body>
+</html>

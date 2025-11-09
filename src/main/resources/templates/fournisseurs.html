@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Fournisseurs</title>
+</head>
+<body>
+
+<h1>🏭 Fournisseurs</h1>
+
+<a th:href="@{/fournisseurs/add}">➕ Ajouter un fournisseur</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Adresse</th>
+        <th>Contact</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="f : ${fournisseurs}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.nom}"></td>
+        <td th:text="${f.adresse}"></td>
+        <td th:text="${f.contact}"></td>
+        <td>
+            <a th:href="@{'/fournisseurs/edit/' + ${f.id}}">✏ Modifier</a> |
+            <a th:href="@{'/fournisseurs/delete/' + ${f.id}}" onclick="return confirm('Supprimer ?')">❌ Supprimer</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détails Produit</title>
+</head>
+<body>
+
+<h1 th:if="${details}">📜 Liste des Détails Produits</h1>
+<h1 th:if="${detail}">📄 Détail du Produit</h1>
+
+<!-- Affichage liste -->
+<table th:if="${details}" border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Fabricant</th>
+        <th>Pays Origine</th>
+        <th>Composition</th>
+        <th>Dosage</th>
+        <th>Indications</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="d : ${details}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.fabricant}"></td>
+        <td th:text="${d.paysOrigine}"></td>
+        <td th:text="${d.composition}"></td>
+        <td th:text="${d.dosage}"></td>
+        <td th:text="${d.indications}"></td>
+        <td><a th:href="@{'/detailproduits/' + ${d.id}}">Voir</a></td>
+    </tr>
+</table>
+
+<!-- Affichage un seul détail -->
+<div th:if="${detail}">
+    <p><strong>Fabricant:</strong> <span th:text="${detail.fabricant}"></span></p>
+    <p><strong>Pays Origine:</strong> <span th:text="${detail.paysOrigine}"></span></p>
+    <p><strong>Composition:</strong> <span th:text="${detail.composition}"></span></p>
+    <p><strong>Dosage:</strong> <span th:text="${detail.dosage}"></span></p>
+    <p><strong>Indications:</strong> <span th:text="${detail.indications}"></span></p>
+
+</div>
+
+</body>
+</html>

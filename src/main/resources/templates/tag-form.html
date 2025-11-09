@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tag</title>
+</head>
+<body>
+
+<h1>📝 Formulaire Tag</h1>
+
+<form th:action="@{/tags/save}" th:object="${tag}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Libellé :
+    <input type="text" th:field="*{libelle}" required/><br><br>
+
+    <button type="submit">💾 Enregistrer</button>
+</form>
+
+</body>
+</html>

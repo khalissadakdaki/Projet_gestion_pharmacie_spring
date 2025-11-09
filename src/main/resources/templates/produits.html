@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Produits</title>
+</head>
+
+<body>
+
+<h1>📦 Liste des Produits</h1>
+
+<a th:href="@{/produits/add}">➕ Ajouter un produit</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Nom</th>
+        <th>Code Barre</th>
+        <th>Date Expiration</th>
+        <th>Prix (DH)</th>
+        <th>Catégorie</th>
+        <th>Fournisseur</th>
+        <th>Tags</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="p : ${produits}">
+        <td th:text="${p.nom}"></td>
+        <td th:text="${p.codeBarre}"></td>
+        <td th:text="${p.dateExpiration}"></td>
+        <td th:text="${#numbers.formatDecimal(p.prix,1,2)}"></td>
+        <td th:text="${p.categorie?.nom}"></td>
+        <td th:text="${p.fournisseur?.nom}"></td>
+
+        <!-- Affichage des tags -->
+		<td th:text="${#strings.listJoin(p.tags, ', ')}"></td>
+
+        <td>
+            <a th:href="@{'/produits/edit/' + ${p.id}}">✏ Modifier</a>
+            |
+            <a th:href="@{'/produits/delete/' + ${p.id}}" onclick="return confirm('Supprimer ?')">❌ Supprimer</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

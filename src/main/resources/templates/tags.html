@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Tags</title>
+</head>
+<body>
+
+<h1>🏷 Tags</h1>
+
+<a th:href="@{/tags/add}">➕ Ajouter un tag</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Libellé</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="t : ${tags}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.libelle}"></td>
+        <td>
+            <a th:href="@{'/tags/edit/' + ${t.id}}">✏ Modifier</a> |
+            <a th:href="@{'/tags/delete/' + ${t.id}}" onclick="return confirm('Supprimer ?')">❌ Supprimer</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

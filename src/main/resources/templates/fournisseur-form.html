@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fournisseur</title>
+</head>
+<body>
+
+<h1>📝 Formulaire Fournisseur</h1>
+
+<form th:action="@{/fournisseurs/save}" th:object="${fournisseur}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    Nom :
+    <input type="text" th:field="*{nom}" required/><br><br>
+
+    Adresse :
+    <input type="text" th:field="*{adresse}" required/><br><br>
+
+    Contact :
+    <input type="text" th:field="*{contact}" required/><br><br>
+
+    <button type="submit">💾 Enregistrer</button>
+</form>
+
+</body>
+</html>
