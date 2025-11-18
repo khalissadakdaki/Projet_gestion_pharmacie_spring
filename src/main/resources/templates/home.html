@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de Bord - Pharmacie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation simple -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/home}">
+                <strong>🏥 PharmaGest</strong>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    Connecté: <strong sec:authentication="name"></strong>
+                </span>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Tableau de Bord</h1>
+        <p class="text-muted">Gestion de stock de pharmacie</p>
+
+        <!-- Actions principales -->
+        <div class="row mt-4">
+            <!-- Produits -->
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">📦 Produits</h5>
+                        <p class="card-text">Gérer l'inventaire des médicaments</p>
+                        <a th:href="@{/produits}" class="btn btn-primary w-100">Voir les produits</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ajouter produit -->
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">➕ Nouveau Produit</h5>
+                        <p class="card-text">Ajouter un nouveau médicament</p>
+                        <a sec:authorize="hasAnyRole('ADMIN', 'PHARMACIEN')" 
+                           th:href="@{/produits/add}" class="btn btn-success w-100">Ajouter</a>
+                        <div sec:authorize="!hasAnyRole('ADMIN', 'PHARMACIEN')" 
+                             class="text-muted small">
+                            Non autorisé
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Administration -->
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">⚙️ Administration</h5>
+                        <p class="card-text">Gestion du système</p>
+                        <a sec:authorize="hasRole('ADMIN')" 
+                           th:href="@{/admin}" class="btn btn-warning w-100">Administrer</a>
+                        <div sec:authorize="!hasRole('ADMIN')" 
+                             class="text-muted small">
+                            Admin seulement
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <!-- Information utilisateur -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Votre Rôle</h5>
+                    </div>
+                    <div class="card-body">
+                        <div sec:authorize="hasRole('ADMIN')" class="alert alert-warning">
+                            <strong>Administrateur</strong> - Accès complet au système
+                        </div>
+                        <div sec:authorize="hasRole('PHARMACIEN')" class="alert alert-info">
+                            <strong>Pharmacien</strong> - Gestion des produits et stocks
+                        </div>
+                        <div sec:authorize="hasRole('CAISSIER')" class="alert alert-success">
+                            <strong>Caissier</strong> - Consultation des produits
+                        </div>
+                        <div sec:authorize="hasRole('CLIENT')" class="alert alert-secondary">
+                            <strong>Client</strong> - Consultation uniquement
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer simple -->
+    <footer class="bg-light mt-5 py-3">
+        <div class="container text-center">
+            <p class="text-muted mb-0">PharmaGest &copy; 2024</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
